@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    background-color: #0e0e13;
+    background-image:
+        radial-gradient(80% 50% at 50% -10%, rgba(140, 160, 255, 0.16) 0%, rgba(14, 14, 19, 0) 62%),
+        radial-gradient(95% 60% at 50% 112%, rgba(160, 180, 255, 0.22) 0%, rgba(14, 14, 19, 0) 72%),
+        linear-gradient(160deg, #1d1d28 0%, #13131b 48%, #0b0b10 100%);
+    background-attachment: fixed;
+    color: #f5f5f7;
+}
+
+::selection {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #f5f5f7;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6b6b75;
+}
+
+[type='checkbox'],
+[type='radio'] {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+[type='checkbox']:checked {
+    border-color: #f5f5f7;
+    background-color: #f5f5f7;
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%230e0e13' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0z'/%3e%3c/svg%3e");
+}
+
+[type='radio']:checked {
+    border-color: #f5f5f7;
+    background-color: #f5f5f7;
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%230e0e13' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+* {
+    --tw-ring-offset-color: #0e0e13;
+}
+
+.shadow-sm {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -32px rgba(0, 0, 0, 0.8);
+}
+
+.shadow,
+.shadow-md,
+.shadow-lg,
+.shadow-xl {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 34px 70px -34px rgba(0, 0, 0, 0.9);
+}

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'nav' => 'Test',
+    'title' => 'JLPT Test',
+    'choose_hint' => 'Pick a test to start. The timer starts as soon as the test opens and your answers are submitted automatically when time runs out.',
+    'empty' => 'No tests yet. Contact the admin.',
+    'empty_questions' => 'This test has no questions yet. Contact the admin.',
+    'no_questions_badge' => 'No questions yet',
+    'question_count' => ':count question|:count questions',
+    'duration' => ':count minute|:count minutes',
+    'start' => 'Start test',
+    'back_to_list' => 'Back to tests',
+    'time_left' => 'Time left',
+    'start_hint' => 'Answer every question. The test is submitted automatically when time runs out.',
+    'submit' => 'Finish and see result',
+    'question_number' => 'Question :number',
+    'result_title' => 'JLPT Test Result',
+    'score_line' => ':benar of :total questions correct',
+    'correct' => 'Correct',
+    'wrong' => 'Wrong',
+    'your_answer' => 'Your answer',
+    'correct_answer' => 'Correct answer',
+    'no_answer' => 'Not answered',
+    'explanation' => 'Explanation',
+    'review_title' => 'Review',
+    'back_to_history' => 'View result history',
+];

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'nav' => 'テスト',
+    'title' => 'JLPT模擬テスト',
+    'choose_hint' => 'テストを選んで開始してください。時間はテストを開いた時点で始まり、時間切れで自動的に送信されます。',
+    'empty' => 'テストがありません。管理者に連絡してください。',
+    'empty_questions' => 'このテストにはまだ問題がありません。管理者に連絡してください。',
+    'no_questions_badge' => '問題なし',
+    'question_count' => ':count 問',
+    'duration' => ':count 分',
+    'start' => 'テストを開始',
+    'back_to_list' => 'テスト一覧に戻る',
+    'time_left' => '残り時間',
+    'start_hint' => 'すべての問題に答えてください。時間切れになると自動的に送信されます。',
+    'submit' => '終了して結果を見る',
+    'question_number' => '問題 :number',
+    'result_title' => 'JLPT模擬テストの結果',
+    'score_line' => ':total 問中 :benar 問正解',
+    'correct' => '正解',
+    'wrong' => '不正解',
+    'your_answer' => 'あなたの答え',
+    'correct_answer' => '正解',
+    'no_answer' => '未回答',
+    'explanation' => '解説',
+    'review_title' => '解説',
+    'back_to_history' => '結果の履歴を見る',
+];

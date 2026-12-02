@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'nav' => 'Tes',
+    'title' => 'Tes JLPT',
+    'choose_hint' => 'Pilih tes untuk mulai. Waktu berjalan sejak tes dibuka dan jawaban dikirim otomatis saat waktu habis.',
+    'empty' => 'Belum ada tes. Hubungi admin.',
+    'empty_questions' => 'Tes ini belum punya soal. Hubungi admin.',
+    'no_questions_badge' => 'Belum ada soal',
+    'question_count' => ':count soal',
+    'duration' => ':count menit',
+    'start' => 'Mulai tes',
+    'back_to_list' => 'Kembali ke daftar tes',
+    'time_left' => 'Sisa waktu',
+    'start_hint' => 'Jawab semua soal. Tes dikirim otomatis saat waktu habis.',
+    'submit' => 'Selesai dan lihat hasil',
+    'question_number' => 'Soal :number',
+    'result_title' => 'Hasil Tes JLPT',
+    'score_line' => ':benar dari :total soal benar',
+    'correct' => 'Benar',
+    'wrong' => 'Salah',
+    'your_answer' => 'Jawaban Anda',
+    'correct_answer' => 'Jawaban benar',
+    'no_answer' => 'Tidak dijawab',
+    'explanation' => 'Pembahasan',
+    'review_title' => 'Pembahasan',
+    'back_to_history' => 'Lihat riwayat hasil',
+];
