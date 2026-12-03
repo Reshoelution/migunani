@@ -1,136 +1,83 @@
-<nav x-data="{ open: false }" class="border-b border-white/10 bg-white/[0.03] backdrop-blur-xl">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-paper" />
-                    </a>
-                </div>
+<!-- Mobile Top Bar -->
+<div class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-white/10 bg-ink-950 px-4 lg:hidden">
+    <a href="{{ route('dashboard') }}">
+        <x-application-logo class="block h-9 w-auto fill-current text-paper" />
+    </a>
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-4 lg:-my-px lg:ms-10 lg:flex xl:space-x-8">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('quiz.index')" :active="request()->routeIs('quiz.*')">
-                        {{ __('quiz.nav') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('test.index')" :active="request()->routeIs('test.*')">
-                        {{ __('test.nav') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('typing.index')" :active="request()->routeIs('typing.*')">
-                        {{ __('typing.nav') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('writing.index')" :active="request()->routeIs('writing.*')">
-                        {{ __('writing.nav') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('history.index')" :active="request()->routeIs('history.*')">
-                        {{ __('history.nav') }}
-                    </x-nav-link>
-                </div>
-            </div>
+    <button @click="sidebar = true" class="inline-flex items-center justify-center rounded-full p-2 text-gray-400 hover:bg-ink-800 hover:text-white focus:outline-none" aria-label="{{ __('Menu') }}">
+        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+</div>
 
-            <!-- Settings Dropdown -->
-            <div class="hidden lg:flex lg:items-center lg:ms-6 lg:gap-4">
-                <x-language-switcher id="locale-desktop" />
+<!-- Mobile Overlay -->
+<div x-show="sidebar" x-cloak @click="sidebar = false" class="fixed inset-0 z-30 bg-black/60 lg:hidden"></div>
 
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-full text-gray-400 bg-ink-900 hover:text-white focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+<!-- Sidebar -->
+<aside
+    :class="sidebar ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+    class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/10 bg-ink-950 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen"
+>
+    <!-- Logo -->
+    <div class="flex h-16 shrink-0 items-center justify-between px-4">
+        <a href="{{ route('dashboard') }}">
+            <x-application-logo class="block h-9 w-auto fill-current text-paper" />
+        </a>
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
-
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
-
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
-
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center lg:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-full text-gray-500 hover:text-gray-300 hover:bg-ink-800 focus:outline-none focus:bg-ink-800 focus:text-gray-400 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
+        <button @click="sidebar = false" class="rounded-full p-2 text-gray-400 hover:text-white focus:outline-none lg:hidden" aria-label="{{ __('Close') }}">
+            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('quiz.index')" :active="request()->routeIs('quiz.*')">
-                {{ __('quiz.nav') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('test.index')" :active="request()->routeIs('test.*')">
-                {{ __('test.nav') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('typing.index')" :active="request()->routeIs('typing.*')">
-                {{ __('typing.nav') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('writing.index')" :active="request()->routeIs('writing.*')">
-                {{ __('writing.nav') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('history.index')" :active="request()->routeIs('history.*')">
-                {{ __('history.nav') }}
-            </x-responsive-nav-link>
+    <!-- Navigation Links -->
+    <div class="flex-1 space-y-1 overflow-y-auto px-2 py-4">
+        <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            {{ __('Dashboard') }}
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('quiz.index')" :active="request()->routeIs('quiz.*')">
+            {{ __('quiz.nav') }}
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('test.index')" :active="request()->routeIs('test.*')">
+            {{ __('test.nav') }}
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('typing.index')" :active="request()->routeIs('typing.*')">
+            {{ __('typing.nav') }}
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('writing.index')" :active="request()->routeIs('writing.*')">
+            {{ __('writing.nav') }}
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('history.index')" :active="request()->routeIs('history.*')">
+            {{ __('history.nav') }}
+        </x-responsive-nav-link>
+    </div>
+
+    <!-- User -->
+    <div class="shrink-0 space-y-3 border-t border-white/10 px-4 py-4">
+        <x-language-switcher id="locale-sidebar" />
+
+        <div class="min-w-0">
+            <div class="truncate text-sm font-medium text-paper">{{ Auth::user()->name }}</div>
+            <div class="truncate text-xs text-gray-400">{{ Auth::user()->email }}</div>
         </div>
 
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-white/10">
-            <div class="px-4">
-                <div class="font-medium text-base text-paper">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-400">{{ Auth::user()->email }}</div>
-            </div>
+        <div class="space-y-1">
+            <x-responsive-nav-link :href="route('profile.edit')">
+                {{ __('Profile') }}
+            </x-responsive-nav-link>
 
-            <div class="mt-3 space-y-1">
-                <div class="px-4 py-2">
-                    <x-language-switcher id="locale-mobile" />
-                </div>
+            <!-- Authentication -->
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
 
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
+                <x-responsive-nav-link :href="route('logout')"
+                        onclick="event.preventDefault();
+                                    this.closest('form').submit();">
+                    {{ __('Log Out') }}
                 </x-responsive-nav-link>
-
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-            </div>
+            </form>
         </div>
     </div>
-</nav>
+</aside>
